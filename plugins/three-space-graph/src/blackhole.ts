@@ -193,8 +193,8 @@ const RAYMARCH_FRAGMENT = /* glsl */ `
       if (rXZ_pre >= DISK_IN && rXZ_pre <= DISK_OUT) {
         float tPre = clamp((rXZ_pre - DISK_IN) / (DISK_OUT - DISK_IN), 0.0, 1.0);
         float hPre = diskHeight(tPre);
-        if (abs(p.y) < hPre * 2.6) {
-          stepDist = min(stepDist, max(hPre * 0.75, r * 0.055));
+        if (abs(p.y) < hPre * 4.0) {
+          stepDist = min(stepDist, max(hPre * 0.65, r * 0.05));
         }
       }
 
@@ -227,6 +227,25 @@ const RAYMARCH_FRAGMENT = /* glsl */ `
             vec3 stepCol = vol.rgb * (1.0 - trans);
             accumCol += (1.0 - accumAlpha) * stepCol;
             accumAlpha += (1.0 - accumAlpha) * (1.0 - trans);
+          }
+        }
+      }
+
+      if ((p.y > 0.0 && pNext.y <= 0.0) || (p.y < 0.0 && pNext.y >= 0.0)) {
+        float frac = abs(p.y) / max(abs(p.y - pNext.y), 1e-5);
+        vec3 pHit = mix(p, pNext, frac);
+        float rHit = length(pHit.xz);
+        if (rHit >= DISK_IN && rHit <= DISK_OUT) {
+          float tHit = clamp((rHit - DISK_IN) / (DISK_OUT - DISK_IN), 0.0, 1.0);
+          float steepness = smoothstep(0.12, 0.55, abs(normalize(vMid).y));
+          if (steepness > 0.001) {
+            vec4 sheet = sampleDiskVolume(pHit, ro, rHit, tHit, 1.0);
+            float sheetTau = sheet.a * max(diskHeight(tHit) * 4.2, 16.0) * steepness;
+            if (sheetTau > 1e-4) {
+              float sheetTrans = exp(-sheetTau);
+              accumCol += (1.0 - accumAlpha) * (sheet.rgb * 1.45) * (1.0 - sheetTrans);
+              accumAlpha += (1.0 - accumAlpha) * (1.0 - sheetTrans);
+            }
           }
         }
       }
