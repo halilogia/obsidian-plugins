@@ -1,0 +1,31 @@
+# Dependencies & caches
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+
+# Compiled plugin bundles (built via CI or npm run build)
+plugins/*/main.js
+# session-inspector is distributed as a standalone JS plugin
+!plugins/session-inspector/main.js
+
+# Obsidian runtime / personal vault data
+plugins/*/data.json
+plugins/*/sessions.json
+plugins/*/highlights.json
+plugins/*/quota_memory.json
+plugins/*/starred.json
+plugins/*/profiles/
+plugins/*/screenshots/
+plugins/*/archive/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.agents/

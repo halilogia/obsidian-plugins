@@ -1,0 +1,10 @@
+{
+  "id": "gravityhub",
+  "name": "Repolar",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Desktop/github klasöründeki depoları GitHub arayüzüyle gezme: dosya ağacı, README, commit geçmişi ve diff.",
+  "author": "Halil Emre",
+  "isDesktopOnly": true,
+  "authorUrl": "https://github.com/halilogia"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ai-cockpit",
+  "name": "AI Kokpit",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Token/aktivite isı haritası ve oturum zaman şeridini ana ekranda sabit bir kokpit olarak gösterir.",
+  "author": "Halil Emre",
+  "isDesktopOnly": true,
+  "authorUrl": "https://github.com/halilogia"
+}

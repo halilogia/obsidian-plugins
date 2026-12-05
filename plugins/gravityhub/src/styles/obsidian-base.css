@@ -1,0 +1,60 @@
+/* Obsidian host reset — intentionally scoped to the plugin root so the app CSS
+ * never leaks into Obsidian's own chrome. */
+.gravityhub-root-host {
+  padding: 0 !important;
+}
+
+.gravityhub-root {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--fg);
+  background: var(--bg);
+  height: 100%;
+  overflow: auto;
+}
+
+.gravityhub-root h1,
+.gravityhub-root h2,
+.gravityhub-root h3,
+.gravityhub-root h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.gravityhub-root p {
+  margin: 0;
+}
+
+.gravityhub-root ul,
+.gravityhub-root ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gravityhub-root button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.gravityhub-root code,
+.gravityhub-root pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: none;
+}
+
+.gravityhub-root input {
+  font-family: inherit;
+}
+
+.gravityhub-root select {
+  font-family: inherit;
+}

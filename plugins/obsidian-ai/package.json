@@ -1,0 +1,27 @@
+{
+  "name": "obsidian-ai",
+  "version": "1.0.0",
+  "description": "Obsidian native inline AI writing and thinking assistant powered by local LLM.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "ai",
+    "llm",
+    "notion-ai"
+  ],
+  "author": "Halil Emre",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.7.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.7.3"
+  }
+}

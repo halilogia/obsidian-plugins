@@ -1,0 +1,166 @@
+/* Syntax tokens and word-level diff marks.
+ * Colours are derived from the theme tokens in tokens.css, so both the light
+ * and the dark palette stay readable without a second palette.
+ * The build scopes every selector under .gravityhub-root.
+ */
+
+.hl-keyword {
+  color: var(--danger);
+}
+
+.hl-string {
+  color: var(--success);
+}
+
+.hl-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.hl-number {
+  color: var(--warn);
+}
+
+.hl-function {
+  color: var(--accent);
+}
+
+.hl-type {
+  color: var(--done);
+}
+
+.hl-attr {
+  color: var(--done);
+}
+
+.hl-tag {
+  color: var(--accent);
+}
+
+.hl-punct {
+  color: var(--muted);
+}
+
+/* Word-level diff marks: one layer above the line tint, so changed words read
+ * as the stronger signal while the row still shows added/removed. */
+.diff-word {
+  border-radius: 3px;
+}
+
+.diff-line--add .diff-word {
+  background: var(--diff-add-line);
+}
+
+.diff-line--del .diff-word {
+  background: var(--diff-del-line);
+}
+
+/* Deep link target line (?line=N): scroll anchor, permalink affordance and the
+ * one-shot flash that tells the reader where the link landed. */
+.code-line--target td {
+  background: var(--warn-subtle);
+  animation: gravityhub-line-flash 1.2s ease-out;
+}
+
+/* Inset bar rather than a border: no width change, so sticky numbers do not jitter. */
+.code-line--target td.ln {
+  background: var(--warn-subtle);
+  box-shadow: inset 2px 0 0 var(--warn);
+  color: var(--warn);
+}
+
+/* Row hover must not erase the target tint. */
+.code-table tr.code-line--target:hover td,
+.code-table tr.code-line--target:hover td.ln {
+  background: var(--warn-subtle);
+  color: inherit;
+}
+
+.code-table tr.code-line--target:hover td.ln {
+  color: var(--warn);
+}
+
+@keyframes gravityhub-line-flash {
+  from {
+    background-color: color-mix(in srgb, var(--warn) 30%, var(--bg));
+  }
+  to {
+    background-color: var(--warn-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-line--target td {
+    animation: none;
+  }
+}
+
+/* Line numbers are permalink buttons: same look as the plain cell, pointer on hover. */
+.code-table td.ln .ln-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.code-table td.ln .ln-btn:hover,
+.code-table td.ln .ln-btn:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Commit diff line links: the new-line cell is the permalink affordance. */
+.diff-table td.ln .diff-ln-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  line-height: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.diff-table td.ln .diff-ln-btn:hover,
+.diff-table td.ln .diff-ln-btn:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Commit diff target line (?file=…&line=N): same warn tint as the blob deep
+ * link, so a shared line reads the same in both views. The ln/sign cells carry
+ * their own backgrounds, hence the explicit selectors. */
+.diff-line--target td,
+.diff-line--target td.ln,
+.diff-line--target td.sign {
+  background: var(--warn-subtle);
+  animation: gravityhub-line-flash 1.2s ease-out;
+}
+
+.diff-line--target td.ln {
+  color: var(--warn);
+}
+
+/* 2px edge on the row start; padding is trimmed by the same amount so the
+ * numbers keep their column width. */
+.diff-line--target td:first-child {
+  border-left: 2px solid var(--warn);
+  padding-left: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diff-line--target td,
+  .diff-line--target td.ln,
+  .diff-line--target td.sign {
+    animation: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "devlog-viewer",
+  "name": "DevLog",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Muhendislik gunluklerini DevLog Obsidian icinde interaktif zaman seridi, etiket filtreleri, metro rayi ve aninda dosya baglantilariyla sunar.",
+  "author": "Halil Emre",
+  "isDesktopOnly": true,
+  "authorUrl": "https://github.com/halilogia"
+}

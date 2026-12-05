@@ -1,0 +1,10 @@
+{
+  "id": "session-inspector",
+  "name": "Oturum Müfettişi",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Açık .md oturumu için sağ kenar çubuğunda açılır-kapanır Alt Ajanlar, Artifact'lar ve Hedefler paneli.",
+  "author": "Halil Emre",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/halilogia"
+}

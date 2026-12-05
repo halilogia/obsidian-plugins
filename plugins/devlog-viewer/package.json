@@ -1,0 +1,24 @@
+{
+  "name": "devlog-viewer",
+  "version": "1.0.0",
+  "description": "DevLog viewer for Obsidian",
+  "main": "main.js",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "dev": "node esbuild.config.mjs dev",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "devlog"
+  ],
+  "author": "Halil Emre",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "esbuild": "^0.24.0",
+    "obsidian": "latest",
+    "typescript": "^5.7.2"
+  }
+}

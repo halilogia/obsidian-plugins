@@ -1,0 +1,10 @@
+{
+  "id": "three-space-graph",
+  "name": "3D Uzay Grafiği (Three.js)",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Obsidian kasasını Three.js ile 3 boyutlu, parlayan galaksi/uzay takımyıldızı olarak görselleştirir.",
+  "author": "Halil Emre",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/halilogia"
+}

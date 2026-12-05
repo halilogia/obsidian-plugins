@@ -1,0 +1,4375 @@
+/* GravityHub design tokens.
+ * Source: OpenDesign design-systems/github (Primer foundations).
+ * See /design-system/github/DESIGN.md for the full contract.
+ * Local extensions: dark theme, header surface, tinted state surfaces.
+ */
+
+.gravityhub-root {
+  color-scheme: light;
+
+  /* Surface */
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-inset: #eaeef2;
+  --header: #24292f;
+  --header-fg: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.72);
+
+  /* Foreground */
+  --fg: #1f2328;
+  --fg-2: #1f2328;
+  --muted: #656d76;
+  --meta: #656d76;
+
+  /* Border */
+  --border: #d0d7de;
+  --border-soft: #d8dee4;
+  --border-subtle: #eaeef2;
+
+  /* Accent */
+  --accent: #0969da;
+  --accent-hover: #0550ae;
+  --accent-on: #ffffff;
+  --accent-subtle: #ddf4ff;
+
+  /* Semantic */
+  --success: #1a7f37;
+  --success-btn: #1f883d;
+  --success-subtle: #dafbe1;
+  --warn: #9a6700;
+  --warn-subtle: #fff8c5;
+  --danger: #cf222e;
+  --danger-subtle: #ffebe9;
+  --done: #8250df;
+  --done-subtle: #fbefff;
+  --neutral-pill: #6e7781;
+
+  /* Diff */
+  --diff-add-bg: #e6ffec;
+  --diff-add-line: #ccffd8;
+  --diff-del-bg: #ffebe9;
+  --diff-del-line: #ffd7d5;
+  --diff-hunk-bg: #ddf4ff;
+
+  /* Typography — system stack only (Primer rule) */
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+  --text-4xl: 32px;
+
+  --leading-body: 1.5;
+  --leading-tight: 1.25;
+  --tracking-display: -0.01em;
+
+  /* Spacing — 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Elevation — hairlines first */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 1px 3px rgba(31, 35, 40, 0.12), 0 8px 24px rgba(66, 74, 83, 0.12);
+
+  /* Focus / motion */
+  --focus-ring: 0 0 0 3px rgba(9, 105, 218, 0.3);
+  --motion-fast: 80ms;
+  --motion-base: 200ms;
+  --ease-standard: ease-out;
+
+  /* Layout */
+  --container-max: 1280px;
+  --sidebar-width: 296px;
+  --gutter: 24px;
+}
+
+[data-theme='dark'] .gravityhub-root {
+  color-scheme: dark;
+
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-inset: #010409;
+  --header: #161b22;
+  --header-fg: #e6edf3;
+  --header-muted: rgba(230, 237, 243, 0.7);
+
+  --fg: #e6edf3;
+  --fg-2: #e6edf3;
+  --muted: #8b949e;
+  --meta: #8b949e;
+
+  --border: #30363d;
+  --border-soft: #30363d;
+  --border-subtle: #21262d;
+
+  --accent: #4493f8;
+  --accent-hover: #6cb6ff;
+  --accent-on: #0d1117;
+  --accent-subtle: #121d2f;
+
+  --success: #3fb950;
+  --success-btn: #238636;
+  --success-subtle: #12261e;
+  --warn: #d29922;
+  --warn-subtle: #272115;
+  --danger: #f85149;
+  --danger-subtle: #2d1214;
+  --done: #ab7df8;
+  --done-subtle: #1e1a2e;
+  --neutral-pill: #6e7781;
+
+  --diff-add-bg: rgba(46, 160, 67, 0.15);
+  --diff-add-line: rgba(46, 160, 67, 0.3);
+  --diff-del-bg: rgba(248, 81, 73, 0.1);
+  --diff-del-line: rgba(248, 81, 73, 0.3);
+  --diff-hunk-bg: rgba(56, 139, 253, 0.1);
+
+  --elev-raised: 0 1px 3px rgba(1, 4, 9, 0.6), 0 8px 24px rgba(1, 4, 9, 0.5);
+  --focus-ring: 0 0 0 3px rgba(68, 147, 248, 0.3);
+}
+
+
+/* Obsidian host reset — intentionally scoped to the plugin root so the app CSS
+ * never leaks into Obsidian's own chrome. */
+.gravityhub-root-host {
+  padding: 0 !important;
+}
+
+.gravityhub-root {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--fg);
+  background: var(--bg);
+  height: 100%;
+  overflow: auto;
+}
+
+.gravityhub-root h1,
+.gravityhub-root h2,
+.gravityhub-root h3,
+.gravityhub-root h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.gravityhub-root p {
+  margin: 0;
+}
+
+.gravityhub-root ul,
+.gravityhub-root ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gravityhub-root button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.gravityhub-root code,
+.gravityhub-root pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: none;
+}
+
+.gravityhub-root input {
+  font-family: inherit;
+}
+
+.gravityhub-root select {
+  font-family: inherit;
+}
+
+
+.gravityhub-root *, .gravityhub-root *::before, .gravityhub-root *::after {
+  box-sizing: border-box;
+}
+
+.gravityhub-root a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.gravityhub-root a:hover {
+  text-decoration: underline;
+}
+
+.gravityhub-root h1, .gravityhub-root h2, .gravityhub-root h3, .gravityhub-root h4 {
+  margin: 0;
+  line-height: var(--leading-tight);
+  font-weight: 600;
+}
+
+.gravityhub-root p {
+  margin: 0;
+}
+
+.gravityhub-root ul, .gravityhub-root ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gravityhub-root code, .gravityhub-root kbd, .gravityhub-root pre, .gravityhub-root samp {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gravityhub-root input, .gravityhub-root button, .gravityhub-root select {
+  font-family: inherit;
+}
+
+.gravityhub-root :focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root ::selection {
+  background: var(--accent-subtle);
+  color: var(--fg);
+}
+
+.gravityhub-root .container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.gravityhub-root .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  gap: var(--space-6);
+  padding: var(--space-6) 0 var(--space-12);
+}
+
+@media (max-width: 1012px) {
+  .gravityhub-root .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gravityhub-root .mono {
+  font-family: var(--font-mono);
+}
+
+.gravityhub-root .muted {
+  color: var(--muted);
+}
+
+.gravityhub-root .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gravityhub-root .spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ── Top bar ─────────────────────────────────────────────────────── */
+.gravityhub-root .topbar {
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.gravityhub-root .topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 62px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.gravityhub-root .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--header-fg);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.gravityhub-root .brand:hover {
+  text-decoration: none;
+  color: var(--header-fg);
+}
+
+.gravityhub-root .brand__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--header-fg);
+}
+
+.gravityhub-root .search {
+  position: relative;
+  flex: 0 1 420px;
+  min-width: 180px;
+}
+
+.gravityhub-root .search__icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--header-muted);
+  pointer-events: none;
+}
+
+.gravityhub-root .search__input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 32px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
+  color: var(--header-fg);
+  font-size: var(--text-sm);
+}
+
+[data-theme='dark'] .gravityhub-root .search__input {
+  background: #0d1117;
+  border-color: var(--border);
+}
+
+.gravityhub-root .search__input::placeholder {
+  color: var(--header-muted);
+}
+
+.gravityhub-root .search__input:focus {
+  background: var(--bg);
+  color: var(--fg);
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.gravityhub-root .topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.gravityhub-root .topbar__link {
+  color: var(--header-fg);
+  font-size: var(--text-sm);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.gravityhub-root .topbar__link--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gravityhub-root .topbar__link-label {
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--header-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.gravityhub-root .topbar__link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+.gravityhub-root .topbar__link--active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.gravityhub-root .topbar__avatar {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+}
+
+.gravityhub-root .topbar__avatar:hover {
+  text-decoration: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root .topbar__link--hide-sm {
+    display: none;
+  }
+  .gravityhub-root .brand__label {
+    display: none;
+  }
+}
+
+/* ── Avatar ──────────────────────────────────────────────────────── */
+.gravityhub-root .avatar {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #1f6feb, #8250df);
+  color: #fff;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex: none;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.gravityhub-root .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+  transition: background var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.gravityhub-root .btn:hover {
+  background: var(--surface-inset);
+  text-decoration: none;
+}
+
+.gravityhub-root .btn--primary {
+  background: var(--success-btn);
+  border-color: rgba(31, 35, 40, 0.15);
+  color: #ffffff;
+}
+
+.gravityhub-root .btn--primary:hover {
+  background: var(--success);
+}
+
+.gravityhub-root .btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+  padding: 5px 8px;
+}
+
+.gravityhub-root .btn--ghost:hover {
+  background: var(--accent-subtle);
+}
+
+.gravityhub-root .btn--sm {
+  padding: 3px 10px;
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ── Pills ───────────────────────────────────────────────────────── */
+.gravityhub-root .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.gravityhub-root .pill--state {
+  border: none;
+  color: #ffffff;
+  padding: 2px 10px;
+}
+
+.gravityhub-root .pill--open {
+  background: var(--success);
+}
+
+.gravityhub-root .pill--dirty {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: var(--warn-subtle);
+}
+
+.gravityhub-root .pill--muted {
+  background: var(--surface);
+}
+
+.gravityhub-root .pill--unversioned {
+  color: var(--done);
+  border-color: rgba(130, 80, 223, 0.35);
+  background: var(--done-subtle);
+}
+
+.gravityhub-root .pill--archive {
+  color: var(--muted);
+  border-color: var(--border);
+  background: var(--surface-inset);
+}
+
+.gravityhub-root .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  font-size: var(--text-xs);
+  color: var(--fg);
+}
+
+.gravityhub-root .chip:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.gravityhub-root .chip--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+.gravityhub-root .chip--ghost:hover {
+  background: var(--accent-subtle);
+}
+
+.gravityhub-root .chip--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+}
+
+.gravityhub-root .chip--active:hover {
+  background: var(--accent-hover);
+  color: var(--accent-on);
+}
+
+.gravityhub-root .chip__count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .chip--active .chip__count {
+  color: var(--accent-on);
+  opacity: 0.78;
+}
+
+/* ── Boxes / cards ───────────────────────────────────────────────── */
+.gravityhub-root .box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.gravityhub-root .box__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.gravityhub-root .box__body {
+  padding: var(--space-4);
+}
+
+.gravityhub-root .box__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 8px var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .box__row:last-child {
+  border-bottom: none;
+}
+
+.gravityhub-root .card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: var(--space-4);
+}
+
+.gravityhub-root .sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .sort-select {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .sort-select:focus {
+  border-color: var(--accent);
+}
+
+/* ── Repo list ───────────────────────────────────────────────────── */
+.gravityhub-root .repo-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.gravityhub-root .repo-row {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.gravityhub-root .repo-row:last-child {
+  border-bottom: none;
+}
+
+.gravityhub-root .repo-row:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .repo-row__icon {
+  color: var(--muted);
+  margin-top: 2px;
+  flex: none;
+}
+
+.gravityhub-root .repo-row__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.gravityhub-root .repo-row__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.gravityhub-root .repo-row__name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+/* Whole row is clickable; the name link stretches over it. */
+.gravityhub-root .repo-row__name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.gravityhub-root .repo-row__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.gravityhub-root .repo-row .star-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.gravityhub-root .repo-row__desc {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gravityhub-root .repo-row__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gravityhub-root .language-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  flex: none;
+}
+
+.gravityhub-root .language-bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--surface-inset);
+}
+
+.gravityhub-root .language-bar__part {
+  height: 100%;
+}
+
+.gravityhub-root .language-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--fg);
+}
+
+.gravityhub-root .language-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────── */
+.gravityhub-root .tabs {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+}
+
+.gravityhub-root .tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  margin-bottom: -1px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  color: var(--fg);
+  font-size: var(--text-sm);
+  background: transparent;
+}
+
+.gravityhub-root .tab:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.gravityhub-root .tab--active {
+  border-bottom-color: #fd8c73;
+  font-weight: 600;
+}
+
+.gravityhub-root .tab__count {
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  color: var(--fg);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* ── File table ──────────────────────────────────────────────────── */
+.gravityhub-root .file-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: auto;
+}
+
+.gravityhub-root .file-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .file-row-skeleton {
+  height: 40px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-inset) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+.gravityhub-root .file-row-skeleton:last-child {
+  border-bottom: none;
+}
+
+.gravityhub-root .file-table th {
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.gravityhub-root .th-sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 8px var(--space-4);
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gravityhub-root .th-sort:hover {
+  color: var(--fg);
+  background: var(--surface-inset);
+}
+
+.gravityhub-root .th-sort__arrow {
+  font-size: 9px;
+  opacity: 0.75;
+}
+
+.gravityhub-root .file-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.gravityhub-root .filter-search--compact {
+  flex: 0 1 260px;
+  min-width: 160px;
+  padding: 3px 10px;
+}
+
+.gravityhub-root .image-preview {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.gravityhub-root .image-preview img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.gravityhub-root .image-preview figcaption {
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .markdown img.markdown-image--missing {
+  display: none;
+}
+
+.gravityhub-root .file-table td {
+  padding: 8px var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.gravityhub-root .file-table tr:last-child td {
+  border-bottom: none;
+}
+
+.gravityhub-root .file-table tbody tr:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .file-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.gravityhub-root .file-name__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gravityhub-root .file-table .col-name {
+  min-width: 180px;
+}
+
+.gravityhub-root .file-table .col-size, .gravityhub-root .file-table .col-type {
+  white-space: nowrap;
+}
+
+.gravityhub-root .file-name-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gravityhub-root .file-row-actions {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 12px;
+  background: linear-gradient(90deg, transparent, var(--surface) 24%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+  z-index: 2;
+}
+
+.gravityhub-root .file-row:hover .file-row-actions, .gravityhub-root .file-row:focus-within .file-row-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gravityhub-root .file-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-xs);
+  min-width: 0;
+}
+
+.gravityhub-root .file-list-head__commit {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.gravityhub-root .file-list-head__author {
+  font-weight: 600;
+  color: var(--fg);
+  flex: none;
+  white-space: nowrap;
+}
+
+.gravityhub-root .file-list-head__subject {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gravityhub-root .file-list-head__subject:hover {
+  color: var(--accent);
+}
+
+.gravityhub-root .file-list-head__sorts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding-left: 12px;
+  margin-left: 4px;
+  border-left: 1px solid var(--border);
+}
+
+.gravityhub-root .file-sort-btn {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.gravityhub-root .file-sort-btn:hover {
+  background: var(--surface-inset);
+  color: var(--fg);
+}
+
+.gravityhub-root .file-sort-btn--active {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.gravityhub-root .file-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gravityhub-root .file-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(180px, 1.3fr) minmax(0, 1.5fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 9px var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .file-row--unversioned {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.gravityhub-root .file-row:last-child {
+  border-bottom: none;
+}
+
+.gravityhub-root .file-row:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .file-row__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gravityhub-root .file-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.gravityhub-root .file-icon--dir {
+  color: var(--accent);
+}
+
+.gravityhub-root .file-icon--file {
+  color: var(--muted);
+}
+
+.gravityhub-root .file-row .file-name {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--fg);
+  min-width: 0;
+  flex: 1;
+}
+
+.gravityhub-root .file-row .file-name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.gravityhub-root .file-row:hover .file-name {
+  color: var(--accent);
+}
+
+.gravityhub-root .file-row__commit {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.gravityhub-root .file-row__commit-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gravityhub-root .file-row__commit-link:hover {
+  color: var(--accent);
+}
+
+.gravityhub-root .file-row__right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex: none;
+}
+
+.gravityhub-root .file-row__size {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 56px;
+  text-align: right;
+}
+
+.gravityhub-root .file-row__time {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 88px;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root .file-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .gravityhub-root .file-row__commit {
+    display: none;
+  }
+  .gravityhub-root .file-list-head__commit .file-commit__sha, .gravityhub-root .file-list-head__author {
+    display: none;
+  }
+}
+
+.gravityhub-root .file-row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+}
+
+.gravityhub-root .file-row-action:hover {
+  background: var(--surface-inset);
+  color: var(--fg);
+}
+
+.gravityhub-root .root-path-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.gravityhub-root .kbd--inline {
+  background: var(--surface-inset);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.gravityhub-root a.file-name:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.gravityhub-root .file-name svg {
+  color: var(--muted);
+  flex: none;
+}
+
+.gravityhub-root .toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.gravityhub-root .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+
+.gravityhub-root .breadcrumb__sep {
+  color: var(--muted);
+  padding: 0 2px;
+}
+
+.gravityhub-root .breadcrumb a {
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .breadcrumb a:hover {
+  background: var(--accent-subtle);
+  text-decoration: none;
+}
+
+/* ── Code / blob view ────────────────────────────────────────────── */
+.gravityhub-root .code-view {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--bg);
+  max-height: 78vh;
+}
+
+.gravityhub-root .code-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.gravityhub-root .code-table tr {
+  border: none;
+  background: transparent;
+}
+
+.gravityhub-root .code-table td {
+  padding: 1px 14px;
+  border: none;
+  vertical-align: top;
+  white-space: pre;
+  line-height: 1.55;
+}
+
+.gravityhub-root .code-table td.ln {
+  width: 1%;
+  min-width: 48px;
+  padding: 1px 0;
+  text-align: right;
+  color: var(--muted);
+  background: var(--surface);
+  border-right: 1px solid var(--border-subtle);
+  user-select: none;
+  position: sticky;
+  left: 0;
+}
+
+.gravityhub-root .ln-btn {
+  display: block;
+  width: 100%;
+  padding: 0 10px;
+  height: auto;
+  min-height: 0;
+  line-height: 1.55;
+  font-size: var(--text-xs);
+  text-align: right;
+  color: inherit;
+}
+
+.gravityhub-root .code-table tr:hover td {
+  background: var(--surface);
+}
+
+.gravityhub-root .code-table tr:hover td.ln {
+  color: var(--fg);
+}
+
+.gravityhub-root .binary-note {
+  display: grid;
+  place-items: center;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* ── Markdown (README) ───────────────────────────────────────────── */
+.gravityhub-root .markdown {
+  padding: var(--space-6);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: break-word;
+}
+
+.gravityhub-root .markdown > *:first-child {
+  margin-top: 0;
+}
+
+.gravityhub-root .markdown h1, .gravityhub-root .markdown h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-subtle);
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+.gravityhub-root .markdown h1 {
+  font-size: var(--text-2xl);
+}
+
+.gravityhub-root .markdown h2 {
+  font-size: var(--text-xl);
+}
+
+.gravityhub-root .markdown h3 {
+  font-size: var(--text-lg);
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+.gravityhub-root .markdown p, .gravityhub-root .markdown ul, .gravityhub-root .markdown ol, .gravityhub-root .markdown blockquote, .gravityhub-root .markdown table, .gravityhub-root .markdown pre {
+  margin: 0 0 var(--space-4);
+}
+
+.gravityhub-root .markdown ul, .gravityhub-root .markdown ol {
+  padding-left: var(--space-6);
+  list-style: revert;
+}
+
+.gravityhub-root .markdown li + li {
+  margin-top: var(--space-1);
+}
+
+.gravityhub-root .markdown code {
+  padding: 0.2em 0.4em;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-size: 85%;
+}
+
+.gravityhub-root .markdown pre {
+  padding: var(--space-4);
+  overflow: auto;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .markdown pre code {
+  padding: 0;
+  background: transparent;
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .markdown blockquote {
+  padding: 0 var(--space-4);
+  color: var(--muted);
+  border-left: 4px solid var(--border);
+}
+
+.gravityhub-root .markdown img {
+  max-width: 100%;
+}
+
+.gravityhub-root .markdown table {
+  border-collapse: collapse;
+  display: block;
+  overflow: auto;
+  max-width: 100%;
+}
+
+.gravityhub-root .markdown th, .gravityhub-root .markdown td {
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+}
+
+.gravityhub-root .markdown hr {
+  height: 1px;
+  border: 0;
+  background: var(--border);
+  margin: var(--space-6) 0;
+}
+
+.gravityhub-root .markdown a {
+  color: var(--accent);
+}
+
+/* ── Diff ────────────────────────────────────────────────────────── */
+.gravityhub-root .diff-file {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+
+.gravityhub-root .diff-file__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+}
+
+.gravityhub-root .diff-file__stats {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .additions {
+  color: var(--success);
+}
+
+.gravityhub-root .deletions {
+  color: var(--danger);
+}
+
+.gravityhub-root .diff-body {
+  overflow: auto;
+  max-height: 520px;
+}
+
+.gravityhub-root .diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.gravityhub-root .diff-table td {
+  padding: 0 10px;
+  vertical-align: top;
+  white-space: pre;
+}
+
+.gravityhub-root .diff-table td.ln {
+  width: 1%;
+  min-width: 44px;
+  text-align: right;
+  color: var(--muted);
+  background: var(--surface);
+  user-select: none;
+}
+
+.gravityhub-root .diff-line--add {
+  background: var(--diff-add-bg);
+}
+
+.gravityhub-root .diff-line--add td.sign {
+  background: var(--diff-add-line);
+}
+
+.gravityhub-root .diff-line--del {
+  background: var(--diff-del-bg);
+}
+
+.gravityhub-root .diff-line--del td.sign {
+  background: var(--diff-del-line);
+}
+
+.gravityhub-root .diff-line--hunk {
+  background: var(--diff-hunk-bg);
+  color: var(--muted);
+}
+
+.gravityhub-root .diff-line--meta {
+  color: var(--muted);
+}
+
+.gravityhub-root .diff-line td.sign {
+  width: 1%;
+  min-width: 16px;
+  text-align: center;
+  user-select: none;
+}
+
+/* ── Commit list ─────────────────────────────────────────────────── */
+.gravityhub-root .commit-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .commit-row:last-child {
+  border-bottom: none;
+}
+
+.gravityhub-root .commit-row:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .commit-row__icon {
+  color: var(--muted);
+  flex: none;
+}
+
+.gravityhub-root .commit-row__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.gravityhub-root .commit-row__subject {
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .commit-row__meta {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gravityhub-root .sha {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.gravityhub-root .sha:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+  text-decoration: none;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────── */
+.gravityhub-root .sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gravityhub-root .sidebar h3 {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+}
+
+.gravityhub-root .profile {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.gravityhub-root .profile__name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.gravityhub-root .profile__login {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.gravityhub-root .stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.gravityhub-root .stats-grid strong {
+  display: block;
+  color: var(--fg);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .root-path {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+
+/* ── States ──────────────────────────────────────────────────────── */
+.gravityhub-root .empty {
+  display: grid;
+  place-items: center;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-4);
+  color: var(--muted);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .error-box {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--danger-subtle);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .skeleton {
+  height: 72px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-inset) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  margin-bottom: var(--space-2);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.gravityhub-root .page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.gravityhub-root .page-head h1 {
+  font-size: var(--text-2xl);
+}
+
+.gravityhub-root .counter {
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  color: var(--fg);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.gravityhub-root .copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gravityhub-root .copy-btn[data-copied='true'] {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+/* -- Favorites ------------------------------------------------------ */
+.gravityhub-root .star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  align-self: flex-start;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.gravityhub-root .star-btn:hover {
+  color: var(--fg);
+}
+
+.gravityhub-root .star-btn[aria-pressed='true'] {
+  color: var(--warn);
+}
+
+.gravityhub-root .star-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* -- Narrow panes (Obsidian side panes, small windows) ------------- */
+.gravityhub-root .state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 980px) {
+  .gravityhub-root .col-type {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .gravityhub-root .col-size {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .gravityhub-root .topbar__link-label {
+    display: none;
+  }
+  .gravityhub-root .search {
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+  .gravityhub-root .repo-row {
+    padding: 12px;
+  }
+  .gravityhub-root .repo-row__meta {
+    gap: var(--space-2) var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gravityhub-root .skeleton, .gravityhub-root .file-row-skeleton {
+    animation: none;
+  }
+  .gravityhub-root .spin {
+    animation: none;
+  }
+}
+
+/* Very narrow panes: let the search field take its own row instead of overflowing. */
+@media (max-width: 420px) {
+  .gravityhub-root .topbar__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 12px;
+    row-gap: var(--space-2);
+  }
+  .gravityhub-root .topbar__nav {
+    margin-left: auto;
+  }
+  .gravityhub-root .search {
+    order: 3;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+/* ── Home ────────────────────────────────────────────────────────── */
+.gravityhub-root .hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) 0 var(--space-4);
+}
+
+.gravityhub-root .hero__title {
+  font-size: var(--text-3xl);
+  letter-spacing: var(--tracking-display);
+}
+
+.gravityhub-root .hero__subtitle {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  max-width: 68ch;
+}
+
+.gravityhub-root .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) 0 var(--space-4);
+}
+
+.gravityhub-root .filter-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 12px;
+  min-width: 240px;
+  flex: 1 1 240px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.gravityhub-root .filter-search input {
+  border: none;
+  background: transparent;
+  color: var(--fg);
+  font-size: var(--text-sm);
+  width: 100%;
+  outline: none;
+}
+
+.gravityhub-root .list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* ── Repo page header ────────────────────────────────────────────── */
+.gravityhub-root .repo-header {
+  padding: var(--space-5) 0 0;
+}
+
+.gravityhub-root .repo-header__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--text-xl);
+}
+
+.gravityhub-root .repo-header__owner {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.gravityhub-root .repo-header__sep {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.gravityhub-root .repo-header__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .repo-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.gravityhub-root .repo-header__desc {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  max-width: 80ch;
+}
+
+.gravityhub-root .repo-tabs {
+  margin-top: var(--space-4);
+}
+
+.gravityhub-root .repo-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.gravityhub-root .branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.gravityhub-root .branch-select {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  max-width: 220px;
+}
+
+.gravityhub-root .branch-select:focus {
+  outline: none;
+}
+
+.gravityhub-root .repo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* ── Profile ─────────────────────────────────────────────────────── */
+.gravityhub-root .profile-hero {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.gravityhub-root .profile-hero__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gravityhub-root .profile-hero__name {
+  font-size: var(--text-2xl);
+}
+
+.gravityhub-root .profile-hero__login {
+  font-size: var(--text-xl);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.gravityhub-root .profile-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-top: var(--space-1);
+}
+
+.gravityhub-root .profile-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-top: var(--space-2);
+}
+
+.gravityhub-root .profile-hero__stats strong {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .profile-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.gravityhub-root .profile-hero__actions .btn {
+  flex: 0 0 auto;
+}
+
+.gravityhub-root .profile-repos {
+  padding: var(--space-6) 0 var(--space-12);
+}
+
+.gravityhub-root .profile-repos__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.gravityhub-root .profile-repos__head h2 {
+  font-size: var(--text-xl);
+}
+
+.gravityhub-root .profile-repos__tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.gravityhub-root .profile-repos__tools .filter-search {
+  flex: 0 1 260px;
+  min-width: 180px;
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root .profile-hero {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 1100px) {
+  .gravityhub-root .profile-hero {
+    gap: var(--space-6);
+  }
+  .gravityhub-root .profile-hero .avatar {
+    width: 140px !important;
+    height: 140px !important;
+    font-size: 52px !important;
+  }
+}
+
+/* ── Commit page ─────────────────────────────────────────────────── */
+.gravityhub-root .commit-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-5);
+}
+
+.gravityhub-root .commit-head__title {
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .commit-head__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.gravityhub-root .commit-head__stats {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.gravityhub-root .back-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.gravityhub-root .notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root {
+    --gutter: 16px;
+    --text-3xl: 24px;
+  }
+  .gravityhub-root .repo-header__actions {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+
+/* Syntax tokens and word-level diff marks.
+ * Colours are derived from the theme tokens in tokens.css, so both the light
+ * and the dark palette stay readable without a second palette.
+ * The build scopes every selector under .gravityhub-root.
+ */
+
+.gravityhub-root .hl-keyword {
+  color: var(--danger);
+}
+
+.gravityhub-root .hl-string {
+  color: var(--success);
+}
+
+.gravityhub-root .hl-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.gravityhub-root .hl-number {
+  color: var(--warn);
+}
+
+.gravityhub-root .hl-function {
+  color: var(--accent);
+}
+
+.gravityhub-root .hl-type {
+  color: var(--done);
+}
+
+.gravityhub-root .hl-attr {
+  color: var(--done);
+}
+
+.gravityhub-root .hl-tag {
+  color: var(--accent);
+}
+
+.gravityhub-root .hl-punct {
+  color: var(--muted);
+}
+
+/* Word-level diff marks: one layer above the line tint, so changed words read
+ * as the stronger signal while the row still shows added/removed. */
+.gravityhub-root .diff-word {
+  border-radius: 3px;
+}
+
+.gravityhub-root .diff-line--add .diff-word {
+  background: var(--diff-add-line);
+}
+
+.gravityhub-root .diff-line--del .diff-word {
+  background: var(--diff-del-line);
+}
+
+/* Deep link target line (?line=N): scroll anchor, permalink affordance and the
+ * one-shot flash that tells the reader where the link landed. */
+.gravityhub-root .code-line--target td {
+  background: var(--warn-subtle);
+  animation: gravityhub-line-flash 1.2s ease-out;
+}
+
+/* Inset bar rather than a border: no width change, so sticky numbers do not jitter. */
+.gravityhub-root .code-line--target td.ln {
+  background: var(--warn-subtle);
+  box-shadow: inset 2px 0 0 var(--warn);
+  color: var(--warn);
+}
+
+/* Row hover must not erase the target tint. */
+.gravityhub-root .code-table tr.code-line--target:hover td, .gravityhub-root .code-table tr.code-line--target:hover td.ln {
+  background: var(--warn-subtle);
+  color: inherit;
+}
+
+.gravityhub-root .code-table tr.code-line--target:hover td.ln {
+  color: var(--warn);
+}
+
+@keyframes gravityhub-line-flash {
+  from {
+    background-color: color-mix(in srgb, var(--warn) 30%, var(--bg));
+  }
+  to {
+    background-color: var(--warn-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gravityhub-root .code-line--target td {
+    animation: none;
+  }
+}
+
+/* Line numbers are permalink buttons: same look as the plain cell, pointer on hover. */
+.gravityhub-root .code-table td.ln .ln-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.gravityhub-root .code-table td.ln .ln-btn:hover, .gravityhub-root .code-table td.ln .ln-btn:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Commit diff line links: the new-line cell is the permalink affordance. */
+.gravityhub-root .diff-table td.ln .diff-ln-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  line-height: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.gravityhub-root .diff-table td.ln .diff-ln-btn:hover, .gravityhub-root .diff-table td.ln .diff-ln-btn:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Commit diff target line (?file=…&line=N): same warn tint as the blob deep
+ * link, so a shared line reads the same in both views. The ln/sign cells carry
+ * their own backgrounds, hence the explicit selectors. */
+.gravityhub-root .diff-line--target td, .gravityhub-root .diff-line--target td.ln, .gravityhub-root .diff-line--target td.sign {
+  background: var(--warn-subtle);
+  animation: gravityhub-line-flash 1.2s ease-out;
+}
+
+.gravityhub-root .diff-line--target td.ln {
+  color: var(--warn);
+}
+
+/* 2px edge on the row start; padding is trimmed by the same amount so the
+ * numbers keep their column width. */
+.gravityhub-root .diff-line--target td:first-child {
+  border-left: 2px solid var(--warn);
+  padding-left: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gravityhub-root .diff-line--target td, .gravityhub-root .diff-line--target td.ln, .gravityhub-root .diff-line--target td.sign {
+    animation: none;
+  }
+}
+
+
+/* Quick switcher (Ctrl/Cmd+K). Scoped under .gravityhub-root by the build. */
+
+.gravityhub-root .palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh var(--space-4) var(--space-4);
+  background: rgba(1, 4, 9, 0.45);
+}
+
+.gravityhub-root .palette {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: 60vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-raised);
+}
+
+.gravityhub-root .palette__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--muted);
+}
+
+.gravityhub-root .palette__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--text-base);
+}
+
+.gravityhub-root .palette__input::placeholder {
+  color: var(--muted);
+}
+
+.gravityhub-root .palette__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1) 0;
+}
+
+.gravityhub-root .palette__group {
+  padding: var(--space-2) var(--space-4) var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gravityhub-root .palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-4);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+.gravityhub-root .palette__item:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .palette__item--active, .gravityhub-root .palette__item--active:hover {
+  background: var(--accent-subtle);
+  border-left-color: var(--accent);
+}
+
+.gravityhub-root .palette__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+
+.gravityhub-root .palette__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .palette__detail {
+  flex: none;
+  max-width: 55%;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .palette__empty {
+  padding: var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .palette__hint {
+  padding: 6px var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root .palette-overlay {
+    padding-top: var(--space-8);
+  }
+}
+
+
+/* File table — "last commit" column. Selectors are scoped under .gravityhub-root by the build. */
+
+.gravityhub-root .file-table th.file-commit__head {
+  width: 240px;
+  padding: 8px var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.gravityhub-root .file-table td.file-commit {
+  padding: 8px var(--space-4);
+  max-width: 240px;
+}
+
+.gravityhub-root .file-commit__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .file-commit__sha {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.gravityhub-root .file-commit__sha:hover {
+  text-decoration: underline;
+}
+
+.gravityhub-root .file-commit__subject {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--fg);
+}
+
+.gravityhub-root .file-commit__time {
+  flex: none;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.gravityhub-root .file-commit__skeleton {
+  color: var(--muted);
+  opacity: 0.5;
+  letter-spacing: 2px;
+}
+
+.gravityhub-root .file-commit__none {
+  color: var(--muted);
+}
+
+/* Narrow panes: keep only the short SHA and the relative time. */
+@media (max-width: 720px) {
+  .gravityhub-root .file-table th.file-commit__head, .gravityhub-root .file-table td.file-commit {
+    width: auto;
+    max-width: 160px;
+  }
+
+  .gravityhub-root .file-commit__subject {
+    display: none;
+  }
+}
+
+
+/* Yerel issue paneli. Scoping: esbuild `.gravityhub-root` önekini otomatik ekler. */
+
+.gravityhub-root .issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gravityhub-root .issues-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.gravityhub-root .issues-head__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+}
+
+.gravityhub-root .issues-head__count {
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Filtre çipleri ──────────────────────────────────────────────── */
+.gravityhub-root .issues-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gravityhub-root .issues-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+
+.gravityhub-root .issues-chip:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .issues-chip__count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .issues-chip--active, .gravityhub-root .issues-chip--active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+}
+
+.gravityhub-root .issues-chip--active .issues-chip__count {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ── Yeni issue formu ────────────────────────────────────────────── */
+.gravityhub-root .issues-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .issues-input, .gravityhub-root .issues-textarea {
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .issues-textarea {
+  min-height: 64px;
+  resize: vertical;
+  line-height: var(--leading-body);
+}
+
+.gravityhub-root .issues-input::placeholder, .gravityhub-root .issues-textarea::placeholder {
+  color: var(--muted);
+}
+
+.gravityhub-root .issues-input:focus, .gravityhub-root .issues-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.gravityhub-root .issues-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* ── Hata ────────────────────────────────────────────────────────── */
+.gravityhub-root .issues-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--danger-subtle);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .issues-error svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--danger);
+}
+
+.gravityhub-root .issues-error__text, .gravityhub-root .issues-error__detail {
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .issues-error__detail {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* ── Liste ───────────────────────────────────────────────────────── */
+.gravityhub-root .issues-skeleton .skeleton {
+  height: 56px;
+}
+
+.gravityhub-root .issues-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.gravityhub-root .issues-list li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .issues-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg);
+  border: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+
+.gravityhub-root .issues-row:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .issues-row:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.gravityhub-root .issues-row--active, .gravityhub-root .issues-row--active:hover {
+  background: var(--accent-subtle);
+}
+
+.gravityhub-root .issues-row__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.gravityhub-root .issues-row__dot--open {
+  background: var(--success);
+}
+
+.gravityhub-root .issues-row__dot--closed {
+  background: var(--danger);
+}
+
+.gravityhub-root .issues-row__number {
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .issues-row__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gravityhub-root .issues-row__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .issues-row__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* ── Durum ve etiket rozetleri ───────────────────────────────────── */
+.gravityhub-root .issues-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gravityhub-root .issues-state--open {
+  background: var(--success);
+}
+
+.gravityhub-root .issues-state--closed {
+  background: var(--danger);
+}
+
+.gravityhub-root .issues-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--fg);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+/* ── Detay ───────────────────────────────────────────────────────── */
+.gravityhub-root .issues-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .issues-detail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.gravityhub-root .issues-detail__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.gravityhub-root .issues-detail__back {
+  align-self: center;
+  padding: 3px 6px;
+}
+
+.gravityhub-root .issues-detail__number {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .issues-detail__title {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .issues-detail__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .issues-detail__body {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── Yorumlar ────────────────────────────────────────────────────── */
+.gravityhub-root .issues-comments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .issues-comments__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .issues-comments__empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .issues-comments__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gravityhub-root .issues-comment {
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .issues-comment__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.gravityhub-root .issues-comment__author {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.gravityhub-root .issues-comment__body {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .issues-comment-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.gravityhub-root .issues-comment-form .issues-textarea {
+  align-self: stretch;
+  min-height: 52px;
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root .issues-row {
+    padding: var(--space-3);
+  }
+  .gravityhub-root .issues-detail {
+    padding: var(--space-3);
+  }
+}
+
+/* ── Etiket filtresi çipleri ─────────────────────────────────────── */
+.gravityhub-root .issues-label-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gravityhub-root .issues-label-filter__caption {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gravityhub-root .issues-label-filter__chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 180px;
+  padding: 2px 10px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+
+.gravityhub-root .issues-label-filter__chip:hover {
+  background: var(--surface-inset);
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.gravityhub-root .issues-label-filter__chip:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.gravityhub-root .issues-label-filter__chip--active, .gravityhub-root .issues-label-filter__chip--active:hover {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+  border-style: solid;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+
+
+/* ── Tags ─────────────────────────────────────────────────────────── */
+
+.gravityhub-root .tags-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.gravityhub-root .tags-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.gravityhub-root .tags-head__title {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.gravityhub-root .tags-head__count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.gravityhub-root .tags-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .tags-table th {
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.gravityhub-root .tags-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.gravityhub-root .tags-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.gravityhub-root .tags-table tbody tr:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .tags-name {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--fg);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .tags-subject {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .tags-commit {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.gravityhub-root .tags-date {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── Compare ──────────────────────────────────────────────────────── */
+
+.gravityhub-root .compare-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gravityhub-root .compare-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+}
+
+.gravityhub-root .compare-head__title {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.gravityhub-root .compare-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .compare-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.gravityhub-root .compare-field__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.gravityhub-root .compare-select {
+  width: 100%;
+  padding: 5px var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .compare-select:hover {
+  border-color: var(--muted);
+}
+
+.gravityhub-root .compare-select:focus {
+  border-color: var(--accent);
+}
+
+.gravityhub-root .compare-run {
+  flex: 0 0 auto;
+}
+
+.gravityhub-root .compare-run:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.gravityhub-root .compare-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  background: var(--danger-subtle);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  font-size: var(--text-sm);
+}
+
+.gravityhub-root .compare-error__detail {
+  flex: 1 1 100%;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .compare-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gravityhub-root .compare-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.gravityhub-root .compare-summary__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.gravityhub-root .compare-summary__item strong {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--fg);
+}
+
+.gravityhub-root .compare-summary__stats {
+  display: inline-flex;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+}
+
+.gravityhub-root .compare-summary__stats .additions {
+  color: var(--success);
+}
+
+.gravityhub-root .compare-summary__stats .deletions {
+  color: var(--danger);
+}
+
+.gravityhub-root .compare-summary__range {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .compare-commits {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.gravityhub-root .compare-commit {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .compare-commit:last-child {
+  border-bottom: none;
+}
+
+.gravityhub-root .compare-commit:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .compare-commit__sha {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.gravityhub-root .compare-commit__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gravityhub-root .compare-commit__subject {
+  color: var(--fg);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .compare-commit__meta {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.gravityhub-root .compare-diff {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.gravityhub-root .compare-diff .diff-file {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .compare-diff .diff-file:last-child {
+  border-bottom: none;
+}
+
+/* ── Direction swap ───────────────────────────────────────────────── */
+.gravityhub-root .compare-swap {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  margin-bottom: 1px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gravityhub-root .compare-swap:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+.gravityhub-root .compare-swap:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.gravityhub-root .compare-swap:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.gravityhub-root .compare-swap__range {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gravityhub-root .compare-merge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+/* ── Tag creation ─────────────────────────────────────────────────── */
+
+.gravityhub-root .tags-head__new {
+  flex: 0 0 auto;
+  gap: var(--space-1);
+}
+
+.gravityhub-root .tags-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.gravityhub-root .tags-form__input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .tags-form__input--message {
+  font-family: var(--font-body);
+}
+
+.gravityhub-root .tags-form__input::placeholder {
+  color: var(--muted);
+}
+
+.gravityhub-root .tags-form__input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.gravityhub-root .tags-form__input:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.gravityhub-root .tags-form__input--invalid, .gravityhub-root .tags-form__input--invalid:focus-visible {
+  border-color: var(--danger);
+}
+
+.gravityhub-root .tags-form__hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--danger);
+}
+
+.gravityhub-root .tags-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.gravityhub-root .tags-form__outcome {
+  align-items: flex-start;
+  margin: 0;
+  border-width: 0 0 1px 0;
+  border-radius: 0;
+}
+
+.gravityhub-root .tags-form__output {
+  display: block;
+  margin-top: var(--space-1);
+  max-height: calc(4 * 1.5em);
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+
+/* ── Commit graph ────────────────────────────────────────────────── */
+.gravityhub-root .graph-panel {
+  --graph-row-height: 26px;
+}
+
+.gravityhub-root .graph-count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .graph-count__branch {
+  font-family: var(--font-mono);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.gravityhub-root .graph-rows {
+  max-height: 70vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.gravityhub-root .graph-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: var(--graph-row-height);
+  padding: 0 var(--space-4);
+  border: none;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Inset separator keeps the 26px content box so the graph lines stay aligned. */
+.gravityhub-root .graph-row + .graph-row {
+  box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+
+.gravityhub-root .graph-row:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .graph-row:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring);
+  background: var(--surface);
+}
+
+.gravityhub-root .graph-row__art {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--graph-row-height);
+}
+
+.gravityhub-root .graph-art {
+  display: block;
+  overflow: visible;
+}
+
+.gravityhub-root .graph-row__subject {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gravityhub-root .graph-row__meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 40%;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.gravityhub-root .graph-row__author {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gravityhub-root .graph-row__time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .graph-row__sha {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.gravityhub-root .graph-row:hover .graph-row__sha {
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root .graph-row__meta {
+    display: none;
+  }
+}
+
+
+/* File blame + file history panels (FileView toggles). */
+
+.gravityhub-root .blame-toggle, .gravityhub-root .history-toggle {
+  gap: 4px;
+}
+
+.gravityhub-root .blame-toggle[aria-pressed='true'], .gravityhub-root .history-toggle[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+.gravityhub-root .blame-toggle[aria-pressed='true']:hover, .gravityhub-root .history-toggle[aria-pressed='true']:hover {
+  background: var(--accent-subtle);
+}
+
+/* ── Blame ───────────────────────────────────────────────────────── */
+.gravityhub-root .blame-view {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--bg);
+}
+
+.gravityhub-root .blame-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.gravityhub-root .blame-row {
+  cursor: pointer;
+}
+
+.gravityhub-root .blame-row td {
+  padding: 0 10px;
+  vertical-align: top;
+  white-space: nowrap;
+  background: var(--bg);
+}
+
+.gravityhub-root .blame-row--alt td {
+  background: var(--surface);
+}
+
+.gravityhub-root .blame-row:hover td {
+  background: var(--surface-inset);
+}
+
+.gravityhub-root .blame-ln {
+  width: 1%;
+  min-width: 44px;
+  text-align: right;
+  color: var(--muted);
+  user-select: none;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .blame-sha {
+  width: 1%;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .blame-sha__link {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+}
+
+.gravityhub-root .blame-sha__link:hover {
+  text-decoration: underline;
+}
+
+.gravityhub-root .blame-author {
+  width: 1%;
+  color: var(--muted);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .blame-author__name {
+  display: inline-block;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.gravityhub-root .blame-date {
+  width: 1%;
+  color: var(--muted);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .blame-code {
+  width: 100%;
+  white-space: pre;
+  color: var(--fg);
+  font-family: var(--font-mono);
+}
+
+/* ── File history ────────────────────────────────────────────────── */
+.gravityhub-root .history-view {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--bg);
+}
+
+.gravityhub-root .history-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.gravityhub-root .history-row:last-child {
+  border-bottom: none;
+}
+
+.gravityhub-root .history-row:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.gravityhub-root .history-row__icon {
+  display: inline-flex;
+  padding-top: 2px;
+  color: var(--muted);
+}
+
+.gravityhub-root .history-row__main {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gravityhub-root .history-row__subject {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gravityhub-root .history-row:hover .history-row__subject {
+  color: var(--accent);
+}
+
+.gravityhub-root .history-row__meta {
+  display: flex;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.gravityhub-root .history-row__sha {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+
+/* Repo code search. Selectors are scoped under .gravityhub-root by the build. */
+
+.gravityhub-root .search-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gravityhub-root .search-panel__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.gravityhub-root .search-panel__bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.gravityhub-root .search-panel__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gravityhub-root .search-panel__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.gravityhub-root .search-panel__input::placeholder {
+  color: var(--muted);
+}
+
+.gravityhub-root .search-panel__bar:focus-within .search-panel__icon {
+  color: var(--accent);
+}
+
+.gravityhub-root .search-panel__meta {
+  min-height: 16px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.gravityhub-root .search-panel__meta:empty {
+  display: none;
+}
+
+/* ── Results ─────────────────────────────────────────────────────── */
+.gravityhub-root .search-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gravityhub-root .search-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.gravityhub-root .search-group__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 8px var(--space-3);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.gravityhub-root .search-group__path {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.gravityhub-root .search-group__path:hover {
+  text-decoration: underline;
+}
+
+.gravityhub-root .search-group__path:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .search-group__name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gravityhub-root .search-group__count {
+  flex: none;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  color: var(--fg);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.gravityhub-root .search-hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gravityhub-root .search-hits li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .search-hit {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 5px var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gravityhub-root .search-hit:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .search-hit:focus-visible {
+  outline: none;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.gravityhub-root .search-hit__line {
+  flex: none;
+  min-width: 40px;
+  text-align: right;
+  color: var(--muted);
+  user-select: none;
+}
+
+.gravityhub-root .search-hit__text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .search-hit__mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--warn-subtle);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .gravityhub-root .search-hit__line {
+    min-width: 28px;
+  }
+}
+
+
+/* Global (all repositories) code search. Selectors are scoped under .gravityhub-root by the build. */
+
+.gravityhub-root .global-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) 0 var(--space-12);
+}
+
+.gravityhub-root .global-search-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.gravityhub-root .global-search-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.gravityhub-root .global-search-form__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gravityhub-root .global-search-form:focus-within .global-search-form__icon {
+  color: var(--accent);
+}
+
+.gravityhub-root .global-search-form__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.gravityhub-root .global-search-form__input::placeholder {
+  color: var(--muted);
+}
+
+.gravityhub-root .global-search-meta {
+  min-height: 16px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.gravityhub-root .global-search-meta:empty {
+  display: none;
+}
+
+/* ── Results ─────────────────────────────────────────────────────── */
+.gravityhub-root .global-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gravityhub-root .global-search-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.gravityhub-root .global-search-group__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 8px var(--space-3);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.gravityhub-root .global-search-group__repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.gravityhub-root .global-search-group__repo:hover {
+  text-decoration: underline;
+}
+
+.gravityhub-root .global-search-group__repo:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .global-search-group__name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gravityhub-root .global-search-group__id {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--muted);
+  padding: 0 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.gravityhub-root .global-search-group__count {
+  flex: none;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset);
+  color: var(--fg);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.gravityhub-root .global-search-hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gravityhub-root .global-search-hits li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gravityhub-root .global-search-hit {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 5px var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gravityhub-root .global-search-hit:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .global-search-hit:focus-visible {
+  outline: none;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.gravityhub-root .global-search-hit__loc {
+  flex: 0 0 auto;
+  max-width: 45%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--accent);
+  user-select: none;
+}
+
+.gravityhub-root .global-search-hit__text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .global-search-hit__mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--warn-subtle);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* ── Paging ──────────────────────────────────────────────────────── */
+
+@media (max-width: 720px) {
+  .gravityhub-root .global-search-hit {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gravityhub-root .global-search-hit__loc {
+    max-width: 100%;
+  }
+}
+
+/* -- Paging -------------------------------------------------------- */
+.gravityhub-root .global-search-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .global-search-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 6px var(--space-3);
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gravityhub-root .global-search-more:hover {
+  background: var(--surface);
+}
+
+.gravityhub-root .global-search-more:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.gravityhub-root .global-search-more__count {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gravityhub-root .global-search-more--block {
+  padding: 8px var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+
+/* Repository creation dialog (HomePage). */
+
+.gravityhub-root .create-repo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh var(--space-4) var(--space-4);
+  background: rgba(31, 35, 40, 0.45);
+}
+
+.gravityhub-root .create-repo-panel {
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-5);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-raised);
+}
+
+.gravityhub-root .create-repo-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  color: var(--fg);
+}
+
+.gravityhub-root .create-repo-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gravityhub-root .create-repo-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gravityhub-root .create-repo-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.gravityhub-root .create-repo-input {
+  width: 100%;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  line-height: 20px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .create-repo-input::placeholder {
+  color: var(--muted);
+}
+
+.gravityhub-root .create-repo-input:disabled {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.gravityhub-root .create-repo-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.gravityhub-root .create-repo-textarea {
+  min-height: 68px;
+  resize: vertical;
+  line-height: var(--leading-body);
+}
+
+.gravityhub-root .create-repo-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.gravityhub-root .create-repo-check input {
+  margin: 3px 0 0;
+  flex: none;
+}
+
+.gravityhub-root .create-repo-error {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--danger);
+  background: var(--danger-subtle);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+}
+
+.gravityhub-root .create-repo-error__detail {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.gravityhub-root .create-repo-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.gravityhub-root .create-repo-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--success);
+  background: var(--success-subtle);
+  border: 1px solid var(--success);
+  border-radius: var(--radius-sm);
+}

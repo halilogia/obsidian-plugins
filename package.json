@@ -1,0 +1,12 @@
+{
+  "name": "obsidian-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collection of 6 custom Obsidian plugins by halilogia",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "node scripts/run-all.mjs install",
+    "typecheck:all": "node scripts/run-all.mjs typecheck",
+    "build:all": "node scripts/run-all.mjs build"
+  }
+}

@@ -1,0 +1,148 @@
+/* GravityHub design tokens.
+ * Source: OpenDesign design-systems/github (Primer foundations).
+ * See /design-system/github/DESIGN.md for the full contract.
+ * Local extensions: dark theme, header surface, tinted state surfaces.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surface */
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-inset: #eaeef2;
+  --header: #24292f;
+  --header-fg: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.72);
+
+  /* Foreground */
+  --fg: #1f2328;
+  --fg-2: #1f2328;
+  --muted: #656d76;
+  --meta: #656d76;
+
+  /* Border */
+  --border: #d0d7de;
+  --border-soft: #d8dee4;
+  --border-subtle: #eaeef2;
+
+  /* Accent */
+  --accent: #0969da;
+  --accent-hover: #0550ae;
+  --accent-on: #ffffff;
+  --accent-subtle: #ddf4ff;
+
+  /* Semantic */
+  --success: #1a7f37;
+  --success-btn: #1f883d;
+  --success-subtle: #dafbe1;
+  --warn: #9a6700;
+  --warn-subtle: #fff8c5;
+  --danger: #cf222e;
+  --danger-subtle: #ffebe9;
+  --done: #8250df;
+  --done-subtle: #fbefff;
+  --neutral-pill: #6e7781;
+
+  /* Diff */
+  --diff-add-bg: #e6ffec;
+  --diff-add-line: #ccffd8;
+  --diff-del-bg: #ffebe9;
+  --diff-del-line: #ffd7d5;
+  --diff-hunk-bg: #ddf4ff;
+
+  /* Typography — system stack only (Primer rule) */
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+  --text-4xl: 32px;
+
+  --leading-body: 1.5;
+  --leading-tight: 1.25;
+  --tracking-display: -0.01em;
+
+  /* Spacing — 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Elevation — hairlines first */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 1px 3px rgba(31, 35, 40, 0.12), 0 8px 24px rgba(66, 74, 83, 0.12);
+
+  /* Focus / motion */
+  --focus-ring: 0 0 0 3px rgba(9, 105, 218, 0.3);
+  --motion-fast: 80ms;
+  --motion-base: 200ms;
+  --ease-standard: ease-out;
+
+  /* Layout */
+  --container-max: 1280px;
+  --sidebar-width: 296px;
+  --gutter: 24px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-inset: #010409;
+  --header: #161b22;
+  --header-fg: #e6edf3;
+  --header-muted: rgba(230, 237, 243, 0.7);
+
+  --fg: #e6edf3;
+  --fg-2: #e6edf3;
+  --muted: #8b949e;
+  --meta: #8b949e;
+
+  --border: #30363d;
+  --border-soft: #30363d;
+  --border-subtle: #21262d;
+
+  --accent: #4493f8;
+  --accent-hover: #6cb6ff;
+  --accent-on: #0d1117;
+  --accent-subtle: #121d2f;
+
+  --success: #3fb950;
+  --success-btn: #238636;
+  --success-subtle: #12261e;
+  --warn: #d29922;
+  --warn-subtle: #272115;
+  --danger: #f85149;
+  --danger-subtle: #2d1214;
+  --done: #ab7df8;
+  --done-subtle: #1e1a2e;
+  --neutral-pill: #6e7781;
+
+  --diff-add-bg: rgba(46, 160, 67, 0.15);
+  --diff-add-line: rgba(46, 160, 67, 0.3);
+  --diff-del-bg: rgba(248, 81, 73, 0.1);
+  --diff-del-line: rgba(248, 81, 73, 0.3);
+  --diff-hunk-bg: rgba(56, 139, 253, 0.1);
+
+  --elev-raised: 0 1px 3px rgba(1, 4, 9, 0.6), 0 8px 24px rgba(1, 4, 9, 0.5);
+  --focus-ring: 0 0 0 3px rgba(68, 147, 248, 0.3);
+}
